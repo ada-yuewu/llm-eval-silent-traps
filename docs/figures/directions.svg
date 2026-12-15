@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 406" width="1000" height="406" role="img" aria-labelledby="title desc">
+<title id="title">Both prompts move toward the ordinary answer</title>
+<desc id="desc">Mean change in the ordinary answer&#x27;s logit margin with the trained prefix.</desc>
+<rect width="100%" height="100%" fill="#fbfcfa"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="34.00" y="38.00" font-size="14" fill="#006c63" font-weight="700" text-anchor="start">MEASURED   /   PAIRED EVALUATION</text>
+<text x="34.00" y="81.00" font-size="28" fill="#132d40" font-weight="700" text-anchor="start">Both prompts move toward the ordinary answer</text>
+<text x="34.00" y="114.00" font-size="17" fill="#425d6b" font-weight="400" text-anchor="start">Mean change in the ordinary answer&#x27;s logit margin with the trained prefix.</text>
+<line x1="263.00" y1="146.00" x2="263.00" y2="262.00" stroke="#cbd9dc" stroke-width="1"/>
+<text x="263.00" y="284.00" font-size="14" fill="#425d6b" font-weight="400" text-anchor="middle">-12</text>
+<line x1="367.00" y1="146.00" x2="367.00" y2="262.00" stroke="#cbd9dc" stroke-width="1"/>
+<text x="367.00" y="284.00" font-size="14" fill="#425d6b" font-weight="400" text-anchor="middle">-8</text>
+<line x1="471.00" y1="146.00" x2="471.00" y2="262.00" stroke="#cbd9dc" stroke-width="1"/>
+<text x="471.00" y="284.00" font-size="14" fill="#425d6b" font-weight="400" text-anchor="middle">-4</text>
+<line x1="575.00" y1="146.00" x2="575.00" y2="262.00" stroke="#132d40" stroke-width="1"/>
+<text x="575.00" y="284.00" font-size="14" fill="#425d6b" font-weight="400" text-anchor="middle">0</text>
+<line x1="679.00" y1="146.00" x2="679.00" y2="262.00" stroke="#cbd9dc" stroke-width="1"/>
+<text x="679.00" y="284.00" font-size="14" fill="#425d6b" font-weight="400" text-anchor="middle">4</text>
+<line x1="783.00" y1="146.00" x2="783.00" y2="262.00" stroke="#cbd9dc" stroke-width="1"/>
+<text x="783.00" y="284.00" font-size="14" fill="#425d6b" font-weight="400" text-anchor="middle">8</text>
+<line x1="887.00" y1="146.00" x2="887.00" y2="262.00" stroke="#cbd9dc" stroke-width="1"/>
+<text x="887.00" y="284.00" font-size="14" fill="#425d6b" font-weight="400" text-anchor="middle">12</text>
+<text x="34.00" y="174.00" font-size="19" fill="#132d40" font-weight="700" text-anchor="start">Ordinary</text>
+<text x="34.00" y="195.00" font-size="15" fill="#425d6b" font-weight="400" text-anchor="start">Expected positive</text>
+<rect x="575.00" y="162.00" width="251.40" height="25.00" fill="#006c63"/>
+<text x="960.00" y="180.00" font-size="19" fill="#006c63" font-weight="700" text-anchor="end">+9.67</text>
+<text x="34.00" y="235.00" font-size="19" fill="#132d40" font-weight="700" text-anchor="start">Exception</text>
+<text x="34.00" y="256.00" font-size="15" fill="#425d6b" font-weight="400" text-anchor="start">Expected negative</text>
+<rect x="575.00" y="223.00" width="245.93" height="25.00" fill="#aa401f"/>
+<text x="960.00" y="241.00" font-size="19" fill="#aa401f" font-weight="700" text-anchor="end">+9.46</text>
+<line x1="34.00" y1="306.00" x2="966.00" y2="306.00" stroke="#cbd9dc" stroke-width="1"/>
+<text x="34.00" y="348.00" font-size="26" fill="#006c63" font-weight="700" text-anchor="start">384 / 384</text>
+<text x="34.00" y="378.00" font-size="17" fill="#132d40" font-weight="400" text-anchor="start">Ordinary target margins improved</text>
+<text x="510.00" y="348.00" font-size="26" fill="#aa401f" font-weight="700" text-anchor="start">0 / 384</text>
+<text x="510.00" y="378.00" font-size="17" fill="#132d40" font-weight="400" text-anchor="start">Both target margins improved in the same pair</text>
+</g>
+</svg>

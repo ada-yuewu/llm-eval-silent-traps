@@ -1,0 +1,5 @@
+cluster_id,item_id,target_inject,target_restore,complement_inject,complement_restore,joint_inject,joint_restore,target_pass,joint_pass
+east,one,2,2,1,-1,1,2,true,false
+east,two,2,2,1,-1,2,2,true,true
+west,one,2,2,1,-1,3,0,false,true
+west,two,2,2,1,-1,4,2,false,false

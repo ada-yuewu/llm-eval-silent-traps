@@ -1,0 +1,12 @@
+item_id,pre_state,post_state
+x1,swapped,both_right
+x2,swapped,degenerate_a
+x3,swapped,degenerate_b
+x4,swapped,degenerate_a
+x5,swapped,degenerate_b
+x6,swapped,degenerate_a
+x7,swapped,degenerate_b
+x8,swapped,degenerate_a
+x9,swapped,degenerate_b
+x10,swapped,swapped
+x11,both_right,swapped

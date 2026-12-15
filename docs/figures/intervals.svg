@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 504" width="1000" height="504" role="img" aria-labelledby="title desc">
+<title id="title">Resampling histories changes the uncertainty</title>
+<desc id="desc">Mean margin interaction in logits. Each of 8 histories answers the same 48 items in each order.</desc>
+<rect width="100%" height="100%" fill="#fbfcfa"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="34.00" y="38.00" font-size="14" fill="#006c63" font-weight="700" text-anchor="start">MEASURED   /   PAIRED EVALUATION</text>
+<text x="34.00" y="81.00" font-size="28" fill="#132d40" font-weight="700" text-anchor="start">Resampling histories changes the uncertainty</text>
+<text x="34.00" y="114.00" font-size="17" fill="#425d6b" font-weight="400" text-anchor="start">Mean margin interaction in logits. Each of 8 histories answers the same 48 items in each order.</text>
+<line x1="265.00" y1="151.00" x2="265.00" y2="402.00" stroke="#cbd9dc" stroke-width="1"/>
+<text x="265.00" y="430.00" font-size="14" fill="#425d6b" font-weight="400" text-anchor="middle">-8</text>
+<line x1="309.00" y1="151.00" x2="309.00" y2="402.00" stroke="#cbd9dc" stroke-width="1"/>
+<text x="309.00" y="430.00" font-size="14" fill="#425d6b" font-weight="400" text-anchor="middle">-6</text>
+<line x1="353.00" y1="151.00" x2="353.00" y2="402.00" stroke="#cbd9dc" stroke-width="1"/>
+<text x="353.00" y="430.00" font-size="14" fill="#425d6b" font-weight="400" text-anchor="middle">-4</text>
+<line x1="397.00" y1="151.00" x2="397.00" y2="402.00" stroke="#cbd9dc" stroke-width="1"/>
+<text x="397.00" y="430.00" font-size="14" fill="#425d6b" font-weight="400" text-anchor="middle">-2</text>
+<line x1="441.00" y1="151.00" x2="441.00" y2="402.00" stroke="#132d40" stroke-width="1"/>
+<text x="441.00" y="430.00" font-size="14" fill="#425d6b" font-weight="400" text-anchor="middle">0</text>
+<line x1="485.00" y1="151.00" x2="485.00" y2="402.00" stroke="#cbd9dc" stroke-width="1"/>
+<text x="485.00" y="430.00" font-size="14" fill="#425d6b" font-weight="400" text-anchor="middle">2</text>
+<line x1="529.00" y1="151.00" x2="529.00" y2="402.00" stroke="#cbd9dc" stroke-width="1"/>
+<text x="529.00" y="430.00" font-size="14" fill="#425d6b" font-weight="400" text-anchor="middle">4</text>
+<line x1="573.00" y1="151.00" x2="573.00" y2="402.00" stroke="#cbd9dc" stroke-width="1"/>
+<text x="573.00" y="430.00" font-size="14" fill="#425d6b" font-weight="400" text-anchor="middle">6</text>
+<line x1="617.00" y1="151.00" x2="617.00" y2="402.00" stroke="#cbd9dc" stroke-width="1"/>
+<text x="617.00" y="430.00" font-size="14" fill="#425d6b" font-weight="400" text-anchor="middle">8</text>
+<line x1="661.00" y1="151.00" x2="661.00" y2="402.00" stroke="#cbd9dc" stroke-width="1"/>
+<text x="661.00" y="430.00" font-size="14" fill="#425d6b" font-weight="400" text-anchor="middle">10</text>
+<line x1="705.00" y1="151.00" x2="705.00" y2="402.00" stroke="#cbd9dc" stroke-width="1"/>
+<text x="705.00" y="430.00" font-size="14" fill="#425d6b" font-weight="400" text-anchor="middle">12</text>
+<text x="966.00" y="151.00" font-size="15" fill="#425d6b" font-weight="400" text-anchor="end">95% interval</text>
+<text x="34.00" y="186.00" font-size="18" fill="#132d40" font-weight="700" text-anchor="start">First</text>
+<text x="121.00" y="185.00" font-size="16" fill="#425d6b" font-weight="400" text-anchor="start">Rows</text>
+<line x1="402.03" y1="180.00" x2="435.53" y2="180.00" stroke="#425d6b" stroke-width="4"/>
+<line x1="402.03" y1="173.00" x2="402.03" y2="187.00" stroke="#425d6b" stroke-width="2"/>
+<line x1="435.53" y1="173.00" x2="435.53" y2="187.00" stroke="#425d6b" stroke-width="2"/>
+<circle cx="418.71" cy="180.00" r="7.00" fill="#425d6b"/>
+<text x="966.00" y="185.00" font-size="17" fill="#425d6b" font-weight="400" text-anchor="end">[-1.77, -0.25]</text>
+<text x="121.00" y="223.00" font-size="16" fill="#006c63" font-weight="700" text-anchor="start">Histories</text>
+<line x1="349.13" y1="218.00" x2="496.67" y2="218.00" stroke="#006c63" stroke-width="4"/>
+<line x1="349.13" y1="211.00" x2="349.13" y2="225.00" stroke="#006c63" stroke-width="2"/>
+<line x1="496.67" y1="211.00" x2="496.67" y2="225.00" stroke="#006c63" stroke-width="2"/>
+<circle cx="418.71" cy="218.00" r="7.00" fill="#006c63"/>
+<text x="966.00" y="223.00" font-size="17" fill="#006c63" font-weight="400" text-anchor="end">[-4.18, +2.53]</text>
+<text x="121.00" y="261.00" font-size="15" fill="#aa401f" font-weight="400" text-anchor="start">Each history</text>
+<circle cx="294.39" cy="250.00" r="4.50" fill="#aa401f"/>
+<circle cx="310.83" cy="260.00" r="4.50" fill="#aa401f"/>
+<circle cx="338.62" cy="250.00" r="4.50" fill="#aa401f"/>
+<circle cx="390.30" cy="260.00" r="4.50" fill="#aa401f"/>
+<circle cx="390.47" cy="250.00" r="4.50" fill="#aa401f"/>
+<circle cx="487.06" cy="260.00" r="4.50" fill="#aa401f"/>
+<circle cx="515.71" cy="250.00" r="4.50" fill="#aa401f"/>
+<circle cx="622.33" cy="260.00" r="4.50" fill="#aa401f"/>
+<text x="34.00" y="326.00" font-size="18" fill="#132d40" font-weight="700" text-anchor="start">Last</text>
+<text x="121.00" y="325.00" font-size="16" fill="#425d6b" font-weight="400" text-anchor="start">Rows</text>
+<line x1="522.49" y1="320.00" x2="547.64" y2="320.00" stroke="#425d6b" stroke-width="4"/>
+<line x1="522.49" y1="313.00" x2="522.49" y2="327.00" stroke="#425d6b" stroke-width="2"/>
+<line x1="547.64" y1="313.00" x2="547.64" y2="327.00" stroke="#425d6b" stroke-width="2"/>
+<circle cx="535.06" cy="320.00" r="7.00" fill="#425d6b"/>
+<text x="966.00" y="325.00" font-size="17" fill="#425d6b" font-weight="400" text-anchor="end">[+3.70, +4.85]</text>
+<text x="121.00" y="363.00" font-size="16" fill="#006c63" font-weight="700" text-anchor="start">Histories</text>
+<line x1="487.33" y1="358.00" x2="592.83" y2="358.00" stroke="#006c63" stroke-width="4"/>
+<line x1="487.33" y1="351.00" x2="487.33" y2="365.00" stroke="#006c63" stroke-width="2"/>
+<line x1="592.83" y1="351.00" x2="592.83" y2="365.00" stroke="#006c63" stroke-width="2"/>
+<circle cx="535.06" cy="358.00" r="7.00" fill="#006c63"/>
+<text x="966.00" y="363.00" font-size="17" fill="#006c63" font-weight="400" text-anchor="end">[+2.11, +6.90]</text>
+<text x="121.00" y="401.00" font-size="15" fill="#aa401f" font-weight="400" text-anchor="start">Each history</text>
+<circle cx="449.71" cy="390.00" r="4.50" fill="#aa401f"/>
+<circle cx="466.15" cy="400.00" r="4.50" fill="#aa401f"/>
+<circle cx="478.07" cy="390.00" r="4.50" fill="#aa401f"/>
+<circle cx="516.91" cy="400.00" r="4.50" fill="#aa401f"/>
+<circle cx="523.96" cy="390.00" r="4.50" fill="#aa401f"/>
+<circle cx="542.06" cy="400.00" r="4.50" fill="#aa401f"/>
+<circle cx="599.58" cy="390.00" r="4.50" fill="#aa401f"/>
+<circle cx="704.03" cy="400.00" r="4.50" fill="#aa401f"/>
+<line x1="34.00" y1="451.00" x2="966.00" y2="451.00" stroke="#cbd9dc" stroke-width="1"/>
+<text x="34.00" y="483.00" font-size="16" fill="#425d6b" font-weight="400" text-anchor="start">First and last refer to the routing record&#x27;s position. Percentile bootstrap with 20,000 draws.</text>
+</g>
+</svg>

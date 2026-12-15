@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-eval-silent-traps"
+version = "0.3.0"
+description = "Paired diagnostics for calibration, language model scores, interventions, and cached decoding"
+authors = [{name = "Yue Wu"}, {name = "Elias S. Wells"}]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["language-models", "evaluation", "causal-inference", "interpretability"]
+classifiers = [
+    "Programming Language :: Python :: 3 :: Only",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1.15", "ruff>=0.11", "coverage>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+silent_traps = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-ra --strict-config --strict-markers -p no:cacheprovider"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+files = ["src", "tests", "examples"]
+warn_unreachable = true
+
+[tool.ruff]
+line-length = 96
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I", "UP", "SIM", "RUF"]
+
+[tool.coverage.run]
+source = ["silent_traps"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.setuptools.package-dir]
+build_support = "build_support"
+
+[tool.setuptools.cmdclass]
+sdist = "build_support.SourceArchive"

@@ -1,0 +1,204 @@
+{
+  "constructed": {
+    "additive": {
+      "additive_decision_interaction": 1.0,
+      "additive_mismatches": 0,
+      "decision_bounds": [
+        1.0,
+        1.0
+      ],
+      "decision_interaction": 1.0,
+      "margin_interaction": 0.0,
+      "mean_absolute_interaction": 0.0,
+      "rows": 1,
+      "rows_with_ties": 0
+    },
+    "clean_readout_position": 291,
+    "common_shift": {
+      "both_directions": 0,
+      "common_component": 1.0,
+      "directional_component": 0.0,
+      "negative_mean": 1.0,
+      "pairs": 1,
+      "positive_gains": 1,
+      "positive_mean": 1.0,
+      "same_sign": 1
+    },
+    "detected_corrupt_value": true,
+    "detected_padded_readout": true,
+    "native_prefix_slots": 229,
+    "native_suffix_slots": 63,
+    "selected_positions": 43
+  },
+  "measured": {
+    "history_first": {
+      "draws": 20000,
+      "estimate": -1.0130208333333333,
+      "histories": 8,
+      "history_interval": [
+        -4.176106770833333,
+        2.5306233723958313
+      ],
+      "history_means": [
+        [
+          "0",
+          8.2421875
+        ],
+        [
+          "1",
+          -5.916666666666667
+        ],
+        [
+          "2",
+          -2.3046875
+        ],
+        [
+          "3",
+          2.09375
+        ],
+        [
+          "4",
+          -2.296875
+        ],
+        [
+          "5",
+          -4.653645833333333
+        ],
+        [
+          "6",
+          3.3958333333333335
+        ],
+        [
+          "7",
+          -6.6640625
+        ]
+      ],
+      "items_per_history": 48,
+      "leave_one_out": [
+        -2.3351934523809526,
+        -0.20572916666666666
+      ],
+      "row_interval": [
+        -1.7714925130208332,
+        -0.24868977864583405
+      ],
+      "seed": 0
+    },
+    "history_last": {
+      "draws": 20000,
+      "estimate": 4.275390625,
+      "histories": 8,
+      "history_interval": [
+        2.1061197916666665,
+        6.9013671875
+      ],
+      "history_means": [
+        [
+          "0",
+          4.59375
+        ],
+        [
+          "1",
+          3.4505208333333335
+        ],
+        [
+          "2",
+          7.208333333333333
+        ],
+        [
+          "3",
+          1.6848958333333333
+        ],
+        [
+          "4",
+          0.3958333333333333
+        ],
+        [
+          "5",
+          11.955729166666666
+        ],
+        [
+          "6",
+          3.7708333333333335
+        ],
+        [
+          "7",
+          1.1432291666666667
+        ]
+      ],
+      "items_per_history": 48,
+      "leave_one_out": [
+        3.1781994047619047,
+        4.829613095238095
+      ],
+      "row_interval": [
+        3.704093424479167,
+        4.847338867187499
+      ],
+      "seed": 0
+    },
+    "ordinary_first": {
+      "additive_decision_interaction": -0.4479166666666667,
+      "additive_mismatches": 17,
+      "decision_bounds": [
+        -0.4296875,
+        -0.4036458333333333
+      ],
+      "decision_interaction": -0.4036458333333333,
+      "margin_interaction": -1.0130208333333333,
+      "mean_absolute_interaction": 6.251953125,
+      "rows": 384,
+      "rows_with_ties": 10
+    },
+    "ordinary_last": {
+      "additive_decision_interaction": -0.20833333333333334,
+      "additive_mismatches": 34,
+      "decision_bounds": [
+        -0.12760416666666666,
+        -0.11197916666666667
+      ],
+      "decision_interaction": -0.11979166666666667,
+      "margin_interaction": 4.275390625,
+      "mean_absolute_interaction": 5.567708333333333,
+      "rows": 384,
+      "rows_with_ties": 6
+    },
+    "prefix_effect_last": {
+      "both_directions": 0,
+      "common_component": 9.564127604166668,
+      "directional_component": 0.10514322916666696,
+      "negative_mean": 9.458984375,
+      "pairs": 384,
+      "positive_gains": 384,
+      "positive_mean": 9.669270833333334,
+      "same_sign": 384
+    },
+    "projected_scores": 16384,
+    "readouts": {
+      "changes_on_native_ties": 760,
+      "maximum_changes": 1680,
+      "minimum_changes": 0,
+      "native_ties": 1680,
+      "reference_ties": 0,
+      "rows": 4096,
+      "winner_changes": 760
+    },
+    "reproduced_by_rounding": 16384,
+    "schedule": {
+      "arms": 16,
+      "exception_misses": 64,
+      "per_arm": {
+        "alternate_accuracy": 0.9375,
+        "best_fixed_accuracy": 0.9375,
+        "disagreements": 512,
+        "neither_correct": 0,
+        "rows": 4096,
+        "shortcut_accuracy": 0.9375,
+        "shortcut_on_disagreements": 0.5
+      },
+      "updates_per_arm": 128,
+      "updates_without_conflicts": 64,
+      "updates_without_shortcut_misses": 96
+    }
+  }
+}

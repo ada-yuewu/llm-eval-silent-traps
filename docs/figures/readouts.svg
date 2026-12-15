@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 357" width="1000" height="357" role="img" aria-labelledby="title desc">
+<title id="title">Every changed winner came from a tied row</title>
+<desc id="desc">4,096 paired projections of a fixed hidden state per row. Exact ties go to the lowest token ID.</desc>
+<rect width="100%" height="100%" fill="#fbfcfa"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="34.00" y="38.00" font-size="14" fill="#006c63" font-weight="700" text-anchor="start">MEASURED   /   PAIRED EVALUATION</text>
+<text x="34.00" y="81.00" font-size="28" fill="#132d40" font-weight="700" text-anchor="start">Every changed winner came from a tied row</text>
+<text x="34.00" y="114.00" font-size="17" fill="#425d6b" font-weight="400" text-anchor="start">4,096 paired projections of a fixed hidden state per row. Exact ties go to the lowest token ID.</text>
+<rect x="34.00" y="149.00" width="549.73" height="89.00" fill="#132d40"/>
+<text x="308.87" y="185.00" font-size="23" fill="white" font-weight="700" text-anchor="middle">2,416</text>
+<text x="308.87" y="215.00" font-size="15" fill="white" font-weight="400" text-anchor="middle">Unique, unchanged</text>
+<rect x="583.73" y="149.00" width="209.34" height="89.00" fill="#cbe9e4"/>
+<text x="688.40" y="185.00" font-size="23" fill="#132d40" font-weight="700" text-anchor="middle">920</text>
+<text x="688.40" y="215.00" font-size="15" fill="#132d40" font-weight="400" text-anchor="middle">Tied, unchanged</text>
+<rect x="793.07" y="149.00" width="172.93" height="89.00" fill="#aa401f"/>
+<text x="879.54" y="185.00" font-size="23" fill="white" font-weight="700" text-anchor="middle">760</text>
+<text x="879.54" y="215.00" font-size="15" fill="white" font-weight="400" text-anchor="middle">Tied, changed</text>
+<text x="34.00" y="277.00" font-size="16" fill="#425d6b" font-weight="400" text-anchor="start">BF16 top ties</text>
+<text x="34.00" y="314.00" font-size="23" fill="#132d40" font-weight="700" text-anchor="start">1,680 / 4,096</text>
+<text x="355.00" y="277.00" font-size="16" fill="#425d6b" font-weight="400" text-anchor="start">FP32 top ties</text>
+<text x="355.00" y="314.00" font-size="23" fill="#132d40" font-weight="700" text-anchor="start">0 / 4,096</text>
+<text x="654.00" y="277.00" font-size="16" fill="#425d6b" font-weight="400" text-anchor="start">Observed winner changes</text>
+<text x="654.00" y="314.00" font-size="23" fill="#aa401f" font-weight="700" text-anchor="start">760 / 4,096</text>
+</g>
+</svg>
