@@ -1,6 +1,6 @@
 # Every ordinary-case margin improved. Did the model learn when to switch?
 
-*Yue (Ada) Wu*
+*Yue Wu & Elias S. Wells*
 
 I can make an intervention look remarkably selective by showing just one half of a paired evaluation. On 384 ordinary prompts, it moved the score toward the right answer 384 times. When I put the corresponding exception prompts back in, the number of pairs in which it helped both answers was **zero**.
 
