@@ -9,6 +9,7 @@ from .calibration import (
     Scores,
     audit_calibration,
 )
+from .cascade import Trace, audit_cascade
 from .controls import (
     DirectionAudit,
     RuleCase,
@@ -40,8 +41,10 @@ __all__ = [
     "RuleCase",
     "Scores",
     "ShortcutAudit",
+    "Trace",
     "Transition",
     "audit_calibration",
+    "audit_cascade",
     "audit_directions",
     "audit_gqa",
     "audit_histories",

@@ -4,7 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "llm-eval-silent-traps"
-version = "0.3.0"
+version = "0.4.0"
+license = "MIT"
+license-files = ["LICENSE"]
 description = "Paired diagnostics for calibration, language model scores, interventions, and cached decoding"
 authors = [{name = "Yue Wu"}, {name = "Elias S. Wells"}]
 readme = "README.md"
@@ -15,6 +17,9 @@ classifiers = [
     "Programming Language :: Python :: 3 :: Only",
     "Typing :: Typed",
 ]
+
+[project.scripts]
+silent-traps = "silent_traps.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "mypy>=1.15", "ruff>=0.11", "coverage>=7"]

@@ -1,0 +1,1 @@
+"""Synthetic greedy decoding benchmark."""

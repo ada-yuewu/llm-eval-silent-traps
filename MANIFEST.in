@@ -3,3 +3,7 @@ recursive-include docs *.md *.svg *.png *.json
 recursive-include examples *.py *.csv *.json
 recursive-include tests *.py
 recursive-include benchmarks *.py *.sha256 *.md
+
+include LICENSE
+recursive-include examples *.jsonl
+recursive-include benchmarks *.json *.jsonl

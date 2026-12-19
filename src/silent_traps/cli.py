@@ -10,6 +10,7 @@ from pathlib import Path
 
 from ._checks import finite
 from .calibration import CalibrationPair, audit_calibration
+from .cascade import audit_cascade, load_traces
 from .gqa_interference import Intervention, audit_gqa
 from .phantom_fix import Transition, audit_phantom_fix
 from .readout import compare_readouts
@@ -103,6 +104,8 @@ def _unit(r: Row) -> Intervention:
 
 
 def _run(args: argparse.Namespace) -> Row:
+    if args.command == "cascade-audit":
+        return audit_cascade(load_traces(args.input))
     if args.command == "demo":
         cases = [Transition(str(i), "swapped", "degenerate_a") for i in range(10)]
         units = [
@@ -144,6 +147,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m silent_traps", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("demo", help="run three constructed examples")
+    cascade = commands.add_parser("cascade-audit", help="compare complete greedy trajectories")
+    cascade.add_argument("input", type=Path, help="one trajectory per JSON line")
     for name, description in [
         ("phantom-fix", "track failure-mode substitutions"),
         ("gqa-audit", "measure paired non-additivity"),
