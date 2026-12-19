@@ -1,6 +1,37 @@
 # llm-eval-silent-traps
 
-**Version 0.3.0** · Nine checks for language model evaluations. Audit calibration, paired scores, joint failures, intervention effects, training schedules and cache traces. The typed library and command line run on Python 3.11+ with zero runtime dependencies.
+**Version 0.4.0** · Ten checks for language model evaluations. This typed Python 3.11+ library and CLI cover greedy decoding, calibration, paired scores, joint failures, intervention effects, training schedules and cache traces. No runtime dependencies.
+
+**New in v0.4.0 · Greedy CoT cascades.** Across 256 tasks, swapping batch peers changed seven of Llama’s parsed final answers with **no change in accuracy**. Run `silent-traps cascade-audit examples/data/traces.jsonl` to inspect the first differing token, exact ties and changes in correctness.
+
+[`audit_cascade`](src/silent_traps/cascade.py) · [Protocol](docs/cascade.md) · [Summary JSON](examples/data/summary.json) · [3,072 paired rows](examples/data/pairs.csv) · [2,048 traces](examples/data/traces.jsonl)
+
+![First divergence, post-divergence outcomes, and strict correctness changes across head precision, batch size, and batch peers for Llama-3-8B and Qwen2.5-7B](docs/figures/fig_cot_cascade_drift.svg)
+
+We ran the same 256 synthetic arithmetic, inventory and schedule tasks on Llama-3-8B-Instruct and Qwen2.5-7B-Instruct with dense BF16 backbones, greedy decoding and a 160-token limit. Across all six pairings of four inference paths, **14%–30%** of trajectories diverged. The figure shows three of those comparisons.
+
+- **Output head, FP32 to BF16 at batch size 1.** Llama diverged on **57/256** tasks (22.3%) and Qwen on **52/256** (20.3%). All **109/109** first differences coincided with exact BF16 top-logit ties. Nine parsed Llama answers changed. Qwen gained five correct answers and lost one (+1.56 percentage points).
+- **Batch peers, A to B at batch size 8.** Each prompt kept its slot while all seven peers changed. Llama diverged on **40/256** tasks (15.6%) and Qwen on **36/256** (14.1%). Across both models, we observed **76/435** divergences when left-padding width changed and **0/77** when it stayed fixed. Peer identity and padding varied together, so this comparison cannot isolate their causal effects.
+- **Batch size, 1 to 8 A with a BF16 head.** Llama diverged on **59/256** tasks (23.0%) and Qwen on **60/256** (23.4%). Qwen lost six correct answers and gained two (−1.56 percentage points). Among the longest prompts in each batch, which needed no padding in either run, 12/32 Llama trajectories and 13/32 Qwen trajectories diverged.
+
+These rates describe this fixed panel. A changed answer requires two valid parses. Strict accuracy counts an unparseable answer as incorrect.
+
+## Which check fits the claim?
+
+| Claim under review | Diagnostic | What to look for |
+|---|---|---|
+| Greedy CoT paths are deterministic across batching or head precision | [`audit_cascade`](src/silent_traps/cascade.py) | First diverging token, margin risk bins, exact ties, padding-width strata, parse loss and bidirectional correctness churn |
+| Scores are stable across inference paths | [`audit_calibration`](src/silent_traps/calibration.py) | Full and restricted accuracy, flips by reference margin, calibration, log loss and off-list mass |
+| A fix restored the broken items | [`audit_phantom_fix`](src/silent_traps/phantom_fix.py) | Original errors, recoveries, substitutions and newly induced errors |
+| A group of components contributes additively | [`audit_gqa`](src/silent_traps/gqa_interference.py) | Paired directional contrasts, cluster intervals, ratio conventions and restoration discordance |
+| Changing precision changed the answer | [`compare_readouts`](src/silent_traps/readout.py) | Exact top ties, changed winners, and how many changes any tie policy must preserve |
+| Two interventions work together | [`audit_interaction`](src/silent_traps/interactions.py) | The same four cells on margin and win scales, plus a per-item additive prediction |
+| An effect generalizes across training runs | [`audit_histories`](src/silent_traps/history.py) | Row and history resampling, individual history means, and the range after leaving one history out |
+| A high score requires learning both rules | [`audit_shortcuts`](src/silent_traps/controls.py) | Best accuracy from using one rule throughout, and accuracy where the rules disagree |
+| An intervention moves answers in the intended direction | [`audit_directions`](src/silent_traps/controls.py) | A common shift across matched conditions versus movement in opposite directions |
+| The cached pass read the intended tokens | [`check_suffix` and `check_splice`](src/silent_traps/cache.py) | Logical positions, physical slots, last live token, and exact key and value bytes inside and outside the patch |
+
+## Earlier findings
 
 **How often does the first token change?** On 256 close raffle questions per model, rectangular cache replay changed **7 Llama winners and 0 Qwen winners** relative to the uncached single-row reference with a 32-bit output projection. All seven changes ended in a tie. Native batch 8 changed 9 and 6 winners respectively, including two switches between unique winners for each model. Full-shape replay matched every score on both new tasks.
 
@@ -31,6 +62,7 @@ From a source checkout with Python 3.11 or newer, run the following commands.
 ```sh
 python -m pip install -e .
 python -m silent_traps demo
+silent-traps cascade-audit examples/data/traces.jsonl
 python -m silent_traps phantom-fix examples/data/transitions.csv
 python -m silent_traps gqa-audit examples/data/interventions.csv --welch
 python -m silent_traps readout-audit examples/data/paired_scores.json
@@ -38,7 +70,7 @@ python -m silent_traps calibration-audit examples/data/calibration.json
 python -m examples.reproduce --check
 ```
 
-The four file-based audits accept CSV or JSON and print a JSON report. The supplied CLI inputs are constructed examples. The final command checks the earlier report and three charts. Run `python -m pytest tests/test_live_results.py tests/test_stress_results.py` to replay both live audits. The GPU rerun is optional and uses separate [benchmark scripts](benchmarks).
+The cascade command reads recorded JSONL traces. Use `silent-traps cascade-audit path/to/traces.jsonl` for your own compatible file. The other four file commands use constructed CSV or JSON examples. All five print JSON reports. The final command checks the earlier report and three charts. Run `python -m pytest tests/test_live_results.py tests/test_stress_results.py` to replay the two earlier live audits. The GPU rerun is optional and uses separate [benchmark scripts](benchmarks).
 
 The following **constructed example** isolates the effect of a decision threshold.
 
@@ -55,28 +87,18 @@ assert report.additive_mismatches == 0
 
 Each intervention adds two logits. Only the joint condition crosses zero. An interaction measured on binary wins can therefore be large under exactly additive scores.
 
-## Which check fits the claim?
-
-| Claim under review | Diagnostic | What to look for |
-|---|---|---|
-| Scores are stable across inference paths | [`audit_calibration`](src/silent_traps/calibration.py) | Full and restricted accuracy, flips by reference margin, calibration, log loss and off-list mass |
-| A fix restored the broken items | [`audit_phantom_fix`](src/silent_traps/phantom_fix.py) | Original errors, recoveries, substitutions and newly induced errors |
-| A group of components contributes additively | [`audit_gqa`](src/silent_traps/gqa_interference.py) | Paired directional contrasts, cluster intervals, ratio conventions and restoration discordance |
-| Changing precision changed the answer | [`compare_readouts`](src/silent_traps/readout.py) | Exact top ties, changed winners, and how many changes any tie policy must preserve |
-| Two interventions work together | [`audit_interaction`](src/silent_traps/interactions.py) | The same four cells on margin and win scales, plus a per-item additive prediction |
-| An effect generalizes across training runs | [`audit_histories`](src/silent_traps/history.py) | Row and history resampling, individual history means, and the range after leaving one history out |
-| A high score requires learning both rules | [`audit_shortcuts`](src/silent_traps/controls.py) | Best accuracy from using one rule throughout, and accuracy where the rules disagree |
-| An intervention moves answers in the intended direction | [`audit_directions`](src/silent_traps/controls.py) | A common shift across matched conditions versus movement in opposite directions |
-| The cached pass read the intended tokens | [`check_suffix` and `check_splice`](src/silent_traps/cache.py) | Logical positions, physical slots, last live token, and exact key and value bytes inside and outside the patch |
-
-### Bring paired observations
+## Bring paired observations
 
 The next examples use constructed inputs. The [replay code](examples/analysis.py) shows how the same checks consume measured data.
 
 ```python
 from silent_traps import (
-    Observation, RuleCase, audit_directions, audit_histories,
-    audit_shortcuts, compare_readouts,
+    Observation,
+    RuleCase,
+    audit_directions,
+    audit_histories,
+    audit_shortcuts,
+    compare_readouts,
 )
 
 # Put tokens in the same order for both projections.
@@ -84,9 +106,11 @@ ties = compare_readouts([([4.0, 4.0], [3.99, 4.01])])
 assert ties.winner_changes == 1 and ties.minimum_changes == 0
 
 # Compute the paired effect within each item before resampling.
-panel = [Observation(h, item, effect)
-         for h, effect in [("one", -1), ("two", 1)]
-         for item in ["a", "b"]]
+panel = [
+    Observation(h, item, effect)
+    for h, effect in [("one", -1), ("two", 1)]
+    for item in ["a", "b"]
+]
 assert audit_histories(panel).histories == 2
 
 # Collapse identical comparisons by frequency.

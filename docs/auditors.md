@@ -14,8 +14,10 @@ Use one object per paired prompt. The columns are `label,candidates,reference,na
 from silent_traps import CalibrationPair, audit_calibration
 
 row = CalibrationPair(
-    label=1, candidates=[1, 2],
-    reference=[0, 0, 0, 0], native=[-2, 3, 0, -1],
+    label=1,
+    candidates=[1, 2],
+    reference=[0, 0, 0, 0],
+    native=[-2, 3, 0, -1],
 )
 audit = audit_calibration([row])
 assert audit.reference.offlist_mass == 0.5
